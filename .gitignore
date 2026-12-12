@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ให้ commit .env.example ได้ (ไม่มีค่าจริง)
+!.env.example
