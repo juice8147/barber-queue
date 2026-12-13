@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CancelButton } from "@/components/booking/cancel-button";
 import { createClient } from "@/lib/supabase/server";
@@ -14,9 +13,6 @@ export default function AdminBookingsPage() {
   return (
     <main className="mx-auto w-full max-w-lg p-8">
       <h1 className="text-2xl font-semibold">คิวทั้งหมด</h1>
-      <Link href="/" className="mt-2 inline-block text-sm underline">
-        กลับหน้าแรก
-      </Link>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
         <Bookings />
       </Suspense>

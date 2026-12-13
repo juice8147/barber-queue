@@ -22,20 +22,6 @@ export function SlotForm({ staffId, serviceId, slots }: Props) {
 
   return (
     <div className="mt-8">
-      {state.error && (
-        <p role="alert" className="mb-4 text-sm text-red-600">
-          {state.error}
-        </p>
-      )}
-      {state.success && (
-        <p role="status" className="mb-4 text-sm text-green-700">
-          {state.success}{" "}
-          <Link href="/my-bookings" className="underline">
-            ดูคิวของฉัน
-          </Link>
-        </p>
-      )}
-
       {slots.length === 0 ? (
         <p className="text-sm">ไม่มีเวลาว่างในวันนี้</p>
       ) : (
@@ -77,6 +63,25 @@ export function SlotForm({ staffId, serviceId, slots }: Props) {
             {pending ? "รอสักครู่..." : "ยืนยันการจอง"}
           </button>
         </form>
+      )}
+
+      {state.error && (
+        <p role="alert" className="mt-4 text-sm text-red-600">
+          {state.error}
+        </p>
+      )}
+      {state.success && (
+        <div className="mt-4 flex flex-col gap-3">
+          <p role="status" className="text-sm text-green-700">
+            {state.success}
+          </p>
+          <Link
+            href="/my-bookings"
+            className="rounded border border-black px-4 py-2 text-center"
+          >
+            ดูคิวของฉัน
+          </Link>
+        </div>
       )}
     </div>
   );

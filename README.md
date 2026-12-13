@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ระบบจองคิวร้านตัดผม
 
-## Getting Started
+เว็บจองคิวร้านตัดผม ลูกค้าจองและยกเลิกคิวเอง ส่วน admin ดูคิวและจัดการร้าน
 
-First, run the development server:
+## ความสามารถ
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**ลูกค้า**
+- สมัครสมาชิกและเข้าสู่ระบบ
+- เลือกช่าง บริการ และวันที่ แล้วจองเวลาที่ว่าง
+- ดูคิวของตัวเองและยกเลิก
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Admin**
+- สรุปคิววันนี้และรายได้คาดการณ์
+- ดูคิวทั้งหมดและยกเลิก
+- เพิ่ม แก้ ลบ บริการและช่าง
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## เทคโนโลยี
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js (App Router), TypeScript, Tailwind CSS, Supabase (Postgres + Auth)
 
-## Learn More
+## การออกแบบที่สำคัญ
 
-To learn more about Next.js, take a look at the following resources:
+- **กันจองซ้อนที่ฐานข้อมูล:** exclusion constraint `no_overlap` กันช่างคนเดียวถูกจองเวลาทับกัน แม้กดจองพร้อมกัน
+- **จองและยกเลิกผ่าน database function:** เวลาสิ้นสุดคำนวณในฐานข้อมูล ไม่รับค่าจากหน้าเว็บ
+- **สิทธิ์อยู่ที่ RLS:** ลูกค้าอ่านได้เฉพาะคิวตัวเอง สิทธิ์ admin อ่านจาก `app_metadata`
+- **หาเวลาว่างไม่เปิดเผยข้อมูลลูกค้า:** คืนแค่เวลาเริ่มที่ว่าง
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## รันในเครื่อง
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. `npm install`
+2. คัดลอก `.env.example` เป็น `.env.local` แล้วใส่ URL และ publishable key ของโปรเจกต์ Supabase
+3. `npm run dev` แล้วเปิด http://localhost:3000
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SQL อยู่ใน `supabase/migrations/` (ยังไม่รวมคำสั่งสร้างตาราง `services`, `staff`, `booking` ชุดแรก)

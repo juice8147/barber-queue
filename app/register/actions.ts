@@ -16,8 +16,13 @@ export async function register(
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp(parsed.data);
+  const { data, error } = await supabase.auth.signUp(parsed.data);
   if (error) return { error: "สมัครไม่สำเร็จ: " + error.message };
+
+  // ถ้าเปิด Confirm email จะยังไม่มี session ต้องบอกให้ไปยืนยันก่อน
+  if (!data.session) {
+    return { error: "กรุณากดลิงก์ยืนยันในอีเมล แล้วเข้าสู่ระบบ" };
+  }
 
   // ปิด Confirm email ไว้ สมัครแล้วล็อกอินให้เลย
   redirect("/");
