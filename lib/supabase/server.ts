@@ -1,9 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 // client ฝั่งเซิร์ฟเวอร์ (Server Component / Server Action)
 export async function createClient() {
   const cookieStore = await cookies();
+  // Supabase อ่านเวลาปัจจุบันตอนเช็ก token จึงต้องรอให้ถึงตอนมีคำขอจริงก่อน
+  await io();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
