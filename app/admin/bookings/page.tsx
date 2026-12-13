@@ -1,0 +1,71 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { CancelButton } from "@/components/booking/cancel-button";
+import { createClient } from "@/lib/supabase/server";
+
+const dateFormat = new Intl.DateTimeFormat("th-TH", {
+  timeZone: "Asia/Bangkok",
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+export default function AdminBookingsPage() {
+  return (
+    <main className="mx-auto w-full max-w-lg p-8">
+      <h1 className="text-2xl font-semibold">คิวทั้งหมด</h1>
+      <Link href="/" className="mt-2 inline-block text-sm underline">
+        กลับหน้าแรก
+      </Link>
+      <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
+        <Bookings />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Bookings() {
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  // proxy กันไว้แล้ว ตรวจซ้ำในหน้า ส่วนข้อมูลจริง RLS เป็นตัวกัน
+  if (auth?.claims?.app_metadata?.role !== "admin") redirect("/");
+
+  const { data, error } = await supabase
+    .from("booking")
+    .select("id, customer_name, start_at, status, services(name), staff(name)")
+    .order("start_at", { ascending: false })
+    .overrideTypes<
+      {
+        id: number;
+        customer_name: string;
+        start_at: string;
+        status: "booked" | "cancelled";
+        services: { name: string };
+        staff: { name: string };
+      }[],
+      { merge: false }
+    >();
+
+  if (error) return <p className="mt-4 text-red-600">โหลดคิวไม่สำเร็จ</p>;
+  if (data.length === 0) return <p className="mt-4">ยังไม่มีคิว</p>;
+
+  const now = new Date();
+
+  return (
+    <ul className="mt-4 flex flex-col gap-3">
+      {data.map((b) => (
+        <li key={b.id} className="rounded border border-zinc-300 p-3">
+          <p className="font-medium">{dateFormat.format(new Date(b.start_at))}</p>
+          <p className="text-sm">
+            {b.customer_name}: {b.services.name} กับ{b.staff.name}
+          </p>
+          {b.status === "cancelled" ? (
+            <p className="mt-2 text-sm text-zinc-500">ยกเลิกแล้ว</p>
+          ) : new Date(b.start_at) > now ? (
+            <CancelButton bookingId={b.id} />
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}

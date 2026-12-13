@@ -34,6 +34,11 @@ async function Content() {
       <Link href="/my-bookings" className="ml-4 text-sm underline">
         คิวของฉัน
       </Link>
+      {auth?.claims?.app_metadata?.role === "admin" && (
+        <Link href="/admin/bookings" className="ml-4 text-sm underline">
+          คิวทั้งหมด (admin)
+        </Link>
+      )}
     </>
   );
 }
