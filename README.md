@@ -31,4 +31,16 @@ Next.js (App Router), TypeScript, Tailwind CSS, Supabase (Postgres + Auth)
 2. คัดลอก `.env.example` เป็น `.env.local` แล้วใส่ URL และ publishable key ของโปรเจกต์ Supabase
 3. `npm run dev` แล้วเปิด http://localhost:3000
 
-SQL อยู่ใน `supabase/migrations/` (ยังไม่รวมคำสั่งสร้างตาราง `services`, `staff`, `booking` ชุดแรก)
+## ตั้งฐานข้อมูลใหม่
+
+1. รันไฟล์ใน `supabase/migrations/` เรียงตามชื่อ ใน SQL Editor ของ Supabase
+2. ใน Authentication เปิด Email provider และปิด Confirm email
+3. สมัครบัญชีผ่านหน้าเว็บ แล้วตั้งเป็น admin (เปลี่ยนอีเมลก่อนรัน):
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
+   where email = 'admin@your-domain.com';
+   ```
+
+4. ออกจากระบบแล้วเข้าใหม่ จากนั้นเพิ่มช่างและบริการจากหน้า admin
