@@ -18,3 +18,5 @@ export const bookingSchema = z.object({
     .min(1, "กรุณาใส่ชื่อ")
     .max(100, "ชื่อยาวเกินไป"),
 });
+
+export const bookingIdSchema = z.coerce.number().int().positive();

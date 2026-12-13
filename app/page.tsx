@@ -31,6 +31,9 @@ async function Content() {
       >
         จองคิว
       </Link>
+      <Link href="/my-bookings" className="ml-4 text-sm underline">
+        คิวของฉัน
+      </Link>
     </>
   );
 }

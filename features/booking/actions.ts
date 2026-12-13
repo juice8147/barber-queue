@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { bookingSchema } from "@/lib/validations/booking";
+import { bookingIdSchema, bookingSchema } from "@/lib/validations/booking";
 
 export type BookingState = { error?: string; success?: string };
 
@@ -32,4 +32,25 @@ export async function createBooking(
 
   if (error) return { error: "จองไม่สำเร็จ: " + error.message };
   return { success: "จองคิวสำเร็จ" };
+}
+
+export type CancelState = { error?: string };
+
+export async function cancelBooking(
+  _prev: CancelState,
+  formData: FormData,
+): Promise<CancelState> {
+  const parsed = bookingIdSchema.safeParse(formData.get("bookingId"));
+  if (!parsed.success) return { error: "ไม่พบคิวนี้" };
+
+  // cancel_booking ตรวจเองว่าเป็นเจ้าของคิว และคิวยังไม่เริ่ม
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("cancel_booking", {
+    p_booking_id: parsed.data,
+  });
+
+  refresh();
+
+  if (error) return { error: "ยกเลิกไม่สำเร็จ: " + error.message };
+  return {};
 }

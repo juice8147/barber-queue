@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { createBooking } from "@/features/booking/actions";
 
 type Props = {
@@ -28,7 +29,10 @@ export function SlotForm({ staffId, serviceId, slots }: Props) {
       )}
       {state.success && (
         <p role="status" className="mb-4 text-sm text-green-700">
-          {state.success}
+          {state.success}{" "}
+          <Link href="/my-bookings" className="underline">
+            ดูคิวของฉัน
+          </Link>
         </p>
       )}
 
