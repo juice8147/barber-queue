@@ -42,6 +42,10 @@ async function Booking({
   const today = new Date().toLocaleDateString("en-CA", {
     timeZone: "Asia/Bangkok",
   });
+  // ฐานข้อมูลให้จองล่วงหน้าได้ไม่เกิน 30 วัน
+  const lastDay = new Date(
+    Date.parse(today) + 29 * 24 * 60 * 60 * 1000,
+  ).toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
   const field = "field";
 
   return (
@@ -84,6 +88,7 @@ async function Booking({
             name="date"
             required
             min={today}
+            max={lastDay}
             defaultValue={query.data?.date ?? today}
             className={field}
           />
