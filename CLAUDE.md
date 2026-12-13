@@ -53,7 +53,7 @@ supabase/migrations/          SQL ทุกคำสั่งที่แก้�
 - `status` เป็น `booked` / `cancelled`
 - `shop_hours` (open_time, close_time) แถวเดียว ใช้ทุกวัน เวลาไทย
 - `no_overlap` กันช่างคนเดียวถูกจองเวลาทับกัน
-- RLS: ลูกค้าอ่านคิวตัวเอง, admin อ่านทุกคิว
+- RLS: ลูกค้าอ่านคิวตัวเอง, admin อ่านทุกคิว และจัดการ `services` กับ `staff` ได้
 - GRANT: `authenticated` อ่าน `booking` ได้
 
 ## กฎที่ห้ามพลาด

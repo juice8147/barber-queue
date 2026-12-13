@@ -35,9 +35,18 @@ async function Content() {
         คิวของฉัน
       </Link>
       {auth?.claims?.app_metadata?.role === "admin" && (
-        <Link href="/admin/bookings" className="ml-4 text-sm underline">
-          คิวทั้งหมด (admin)
-        </Link>
+        <nav className="mt-6 flex gap-4 text-sm">
+          <span>admin:</span>
+          <Link href="/admin/bookings" className="underline">
+            คิวทั้งหมด
+          </Link>
+          <Link href="/admin/services" className="underline">
+            บริการ
+          </Link>
+          <Link href="/admin/staff" className="underline">
+            ช่าง
+          </Link>
+        </nav>
       )}
     </>
   );
