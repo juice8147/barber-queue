@@ -37,6 +37,9 @@ async function Content() {
       {auth?.claims?.app_metadata?.role === "admin" && (
         <nav className="mt-6 flex gap-4 text-sm">
           <span>admin:</span>
+          <Link href="/admin/dashboard" className="underline">
+            สรุปวันนี้
+          </Link>
           <Link href="/admin/bookings" className="underline">
             คิวทั้งหมด
           </Link>
