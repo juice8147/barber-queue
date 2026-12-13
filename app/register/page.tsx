@@ -4,12 +4,12 @@ import { register } from "./actions";
 
 export default function RegisterPage() {
   return (
-    <main className="mx-auto max-w-sm p-8">
-      <h1 className="text-2xl font-semibold">สมัครสมาชิก</h1>
+    <main className="page max-w-sm">
+      <h1 className="title">สมัครสมาชิก</h1>
       <AuthForm action={register} submitLabel="สมัครสมาชิก" />
-      <p className="mt-4 text-sm">
+      <p className="mt-5 text-center text-sm">
         มีบัญชีแล้ว?{" "}
-        <Link href="/login" className="underline">
+        <Link href="/login" className="link">
           เข้าสู่ระบบ
         </Link>
       </p>

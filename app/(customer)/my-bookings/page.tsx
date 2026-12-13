@@ -11,9 +11,9 @@ const dateFormat = new Intl.DateTimeFormat("th-TH", {
 
 export default function MyBookingsPage() {
   return (
-    <main className="mx-auto w-full max-w-sm p-8">
-      <h1 className="text-2xl font-semibold">คิวของฉัน</h1>
-      <Link href="/booking" className="mt-2 inline-block text-sm underline">
+    <main className="page max-w-sm">
+      <h1 className="title">คิวของฉัน</h1>
+      <Link href="/booking" className="link mt-2 inline-block text-sm">
         จองคิวเพิ่ม
       </Link>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
@@ -47,7 +47,7 @@ async function Bookings() {
       { merge: false }
     >();
 
-  if (error) return <p className="mt-4 text-red-600">โหลดคิวไม่สำเร็จ</p>;
+  if (error) return <p className="error mt-4">โหลดคิวไม่สำเร็จ</p>;
   if (data.length === 0) return <p className="mt-4">ยังไม่มีคิว</p>;
 
   const now = new Date();
@@ -55,13 +55,13 @@ async function Bookings() {
   return (
     <ul className="mt-4 flex flex-col gap-3">
       {data.map((b) => (
-        <li key={b.id} className="rounded border border-zinc-300 p-3">
-          <p className="font-medium">{dateFormat.format(new Date(b.start_at))}</p>
+        <li key={b.id} className="card">
+          <p className="text-lg font-semibold text-brand">{dateFormat.format(new Date(b.start_at))}</p>
           <p className="text-sm">
             {b.services.name} กับ{b.staff.name} (ชื่อผู้จอง: {b.customer_name})
           </p>
           {b.status === "cancelled" ? (
-            <p className="mt-2 text-sm text-zinc-500">ยกเลิกแล้ว</p>
+            <p className="mt-3 inline-block rounded-full bg-ground px-3 py-1 text-xs font-semibold text-muted">ยกเลิกแล้ว</p>
           ) : new Date(b.start_at) > now ? (
             <CancelButton bookingId={b.id} />
           ) : null}

@@ -1,15 +1,119 @@
 @import "tailwindcss";
 
-/* ใช้ธีมสว่างอย่างเดียว ปุ่มและเส้นขอบออกแบบไว้บนพื้นขาว */
-:root {
-  color-scheme: light;
+/* ธีมบาร์เบอร์คลาสสิก: เขียวเข้ม ทองเหลือง พื้นอ่อน (ธีมสว่างอย่างเดียว) */
+@theme {
+  --color-brand: #14382b;
+  --color-brand-hover: #1f513f;
+  --color-gold: #d9ae52;
+  --color-ground: #f1f4ef;
+  --color-ink: #16201b;
+  --color-muted: #52625a;
+  --color-line: #cdd6ce;
+  --color-danger: #a3232b;
+  --color-success: #1c6b3f;
 }
 
 @theme inline {
   --font-sans: var(--font-thai), sans-serif;
+  --font-display: var(--font-sign), serif;
 }
 
-body {
-  background: #ffffff;
-  color: #171717;
+@layer base {
+  :root {
+    color-scheme: light;
+    accent-color: var(--color-brand);
+    caret-color: var(--color-brand);
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    color: var(--color-brand);
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* แถบเสาร้านตัดผม */
+  .pole {
+    height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #a3232b 0 10px,
+      #ffffff 10px 20px,
+      #1d4f91 20px 30px,
+      #ffffff 30px 40px
+    );
+  }
+
+  .page {
+    @apply mx-auto w-full px-5 py-8 sm:py-12;
+  }
+  .title {
+    @apply text-3xl leading-snug;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-white p-4 shadow-sm;
+  }
+
+  .label {
+    @apply flex flex-col gap-1.5 text-sm font-medium;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-base font-normal hover:border-brand;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-brand px-5 py-2.5 font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply bg-white text-brand hover:bg-ground;
+  }
+  .link {
+    @apply font-medium text-brand underline decoration-gold decoration-2 underline-offset-4 hover:decoration-brand;
+  }
+  .link-danger {
+    @apply text-sm font-medium text-danger underline underline-offset-4 disabled:opacity-50;
+  }
+
+  .error {
+    @apply text-sm font-medium text-danger;
+  }
+  .success {
+    @apply text-sm font-medium text-success;
+  }
+
+  /* ปุ่มเลือกเวลา: ซ่อนวงกลม radio แต่ยังใช้คีย์บอร์ดได้ */
+  .slot {
+    @apply relative flex cursor-pointer items-center justify-center rounded-md border border-line bg-white py-2.5 text-sm font-semibold transition-colors hover:border-brand;
+  }
+  .slot input {
+    @apply absolute opacity-0;
+  }
+  .slot:has(input:checked) {
+    @apply border-brand bg-brand text-gold;
+  }
+  .slot:has(input:focus-visible) {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
 }

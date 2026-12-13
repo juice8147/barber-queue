@@ -11,54 +11,60 @@ async function Content() {
 
   if (!email) {
     return (
-      <p className="mt-4 text-sm">
-        <Link href="/login" className="underline">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link href="/login" className="btn-primary">
           เข้าสู่ระบบ
         </Link>
-      </p>
+        <Link href="/register" className="btn-secondary">
+          สมัครสมาชิก
+        </Link>
+      </div>
     );
   }
 
   return (
     <>
-      <form action={logout} className="mt-2 flex items-center gap-3 text-sm">
-        <span>ล็อกอินเป็น {String(email)}</span>
-        <button className="underline">ออกจากระบบ</button>
-      </form>
-      <Link
-        href="/booking"
-        className="mt-6 inline-block rounded bg-black px-4 py-2 text-white"
-      >
-        จองคิว
-      </Link>
-      <Link href="/my-bookings" className="ml-4 text-sm underline">
-        คิวของฉัน
-      </Link>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link href="/booking" className="btn-primary sm:px-10">
+          จองคิว
+        </Link>
+        <Link href="/my-bookings" className="btn-secondary">
+          คิวของฉัน
+        </Link>
+      </div>
       {auth?.claims?.app_metadata?.role === "admin" && (
-        <nav className="mt-6 flex gap-4 text-sm">
-          <span>admin:</span>
-          <Link href="/admin/dashboard" className="underline">
+        <nav className="card mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <span className="font-semibold text-muted">สำหรับ admin</span>
+          <Link href="/admin/dashboard" className="link">
             สรุปวันนี้
           </Link>
-          <Link href="/admin/bookings" className="underline">
+          <Link href="/admin/bookings" className="link">
             คิวทั้งหมด
           </Link>
-          <Link href="/admin/services" className="underline">
+          <Link href="/admin/services" className="link">
             บริการ
           </Link>
-          <Link href="/admin/staff" className="underline">
+          <Link href="/admin/staff" className="link">
             ช่าง
           </Link>
         </nav>
       )}
+      <form
+        action={logout}
+        className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-4 text-sm text-muted"
+      >
+        <span className="break-all">ล็อกอินเป็น {String(email)}</span>
+        <button className="link">ออกจากระบบ</button>
+      </form>
     </>
   );
 }
 
 export default function Home() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-semibold">ร้านตัดผม</h1>
+    <main className="page max-w-lg">
+      <h1 className="text-4xl leading-snug sm:text-5xl">จองคิวตัดผม</h1>
+      <p className="mt-3 text-muted">เลือกช่างและเวลาที่สะดวก ไม่ต้องนั่งรอหน้าร้าน</p>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
         <Content />
       </Suspense>

@@ -14,18 +14,18 @@ export function AuthForm({ action, submitLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
 
   return (
-    <form action={formAction} className="mt-6 flex flex-col gap-4">
-      <label className="flex flex-col gap-1 text-sm">
+    <form action={formAction} className="card mt-6 flex flex-col gap-4 p-5">
+      <label className="label">
         อีเมล
         <input
           name="email"
           type="email"
           required
           autoComplete="email"
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="field"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="label">
         รหัสผ่าน
         <input
           name="password"
@@ -33,18 +33,18 @@ export function AuthForm({ action, submitLabel }: Props) {
           required
           minLength={8}
           autoComplete="current-password"
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="field"
         />
       </label>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="error">
           {state.error}
         </p>
       )}
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
+        className="btn-primary"
       >
         {pending ? "รอสักครู่..." : submitLabel}
       </button>

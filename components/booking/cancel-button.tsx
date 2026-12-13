@@ -12,18 +12,18 @@ export function CancelButton({ bookingId }: { bookingId: number }) {
       onSubmit={(e) => {
         if (!confirm("ยกเลิกคิวนี้ใช่ไหม")) e.preventDefault();
       }}
-      className="mt-2"
+      className="mt-3 border-t border-line pt-3"
     >
       <input type="hidden" name="bookingId" value={bookingId} />
       <button
         type="submit"
         disabled={pending}
-        className="text-sm text-red-600 underline disabled:opacity-50"
+        className="link-danger"
       >
         {pending ? "กำลังยกเลิก..." : "ยกเลิกคิว"}
       </button>
       {state.error && (
-        <p role="alert" className="mt-1 text-sm text-red-600">
+        <p role="alert" className="error mt-1">
           {state.error}
         </p>
       )}

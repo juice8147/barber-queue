@@ -11,8 +11,8 @@ const dateFormat = new Intl.DateTimeFormat("th-TH", {
 
 export default function AdminBookingsPage() {
   return (
-    <main className="mx-auto w-full max-w-lg p-8">
-      <h1 className="text-2xl font-semibold">คิวทั้งหมด</h1>
+    <main className="page max-w-lg">
+      <h1 className="title">คิวทั้งหมด</h1>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
         <Bookings />
       </Suspense>
@@ -42,7 +42,7 @@ async function Bookings() {
       { merge: false }
     >();
 
-  if (error) return <p className="mt-4 text-red-600">โหลดคิวไม่สำเร็จ</p>;
+  if (error) return <p className="error mt-4">โหลดคิวไม่สำเร็จ</p>;
   if (data.length === 0) return <p className="mt-4">ยังไม่มีคิว</p>;
 
   const now = new Date();
@@ -50,13 +50,13 @@ async function Bookings() {
   return (
     <ul className="mt-4 flex flex-col gap-3">
       {data.map((b) => (
-        <li key={b.id} className="rounded border border-zinc-300 p-3">
-          <p className="font-medium">{dateFormat.format(new Date(b.start_at))}</p>
+        <li key={b.id} className="card">
+          <p className="text-lg font-semibold text-brand">{dateFormat.format(new Date(b.start_at))}</p>
           <p className="text-sm">
             {b.customer_name}: {b.services.name} กับ{b.staff.name}
           </p>
           {b.status === "cancelled" ? (
-            <p className="mt-2 text-sm text-zinc-500">ยกเลิกแล้ว</p>
+            <p className="mt-3 inline-block rounded-full bg-ground px-3 py-1 text-xs font-semibold text-muted">ยกเลิกแล้ว</p>
           ) : new Date(b.start_at) > now ? (
             <CancelButton bookingId={b.id} />
           ) : null}

@@ -10,8 +10,8 @@ const timeFormat = new Intl.DateTimeFormat("th-TH", {
 
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-lg p-8">
-      <h1 className="text-2xl font-semibold">สรุปคิววันนี้</h1>
+    <main className="page max-w-lg">
+      <h1 className="title">สรุปคิววันนี้</h1>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
         <Summary />
       </Suspense>
@@ -51,7 +51,7 @@ async function Summary() {
       { merge: false }
     >();
 
-  if (error) return <p className="mt-4 text-red-600">โหลดข้อมูลไม่สำเร็จ</p>;
+  if (error) return <p className="error mt-4">โหลดข้อมูลไม่สำเร็จ</p>;
 
   const booked = data.filter((b) => b.status === "booked");
   const stats = [
@@ -66,11 +66,11 @@ async function Summary() {
 
   return (
     <>
-      <dl className="mt-4 grid grid-cols-3 gap-2">
+      <dl className="mt-6 grid grid-cols-3 divide-x divide-white/20 rounded-lg bg-brand text-white">
         {stats.map((s) => (
-          <div key={s.label} className="rounded border border-zinc-300 p-3">
-            <dt className="text-xs text-zinc-500">{s.label}</dt>
-            <dd className="text-2xl font-semibold">{s.value}</dd>
+          <div key={s.label} className="flex flex-col justify-between gap-1 p-4">
+            <dt className="text-xs text-white/80">{s.label}</dt>
+            <dd className="font-display text-3xl text-gold">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -80,11 +80,8 @@ async function Summary() {
       ) : (
         <ul className="mt-4 flex flex-col gap-2">
           {booked.map((b) => (
-            <li
-              key={b.id}
-              className="rounded border border-zinc-300 p-3 text-sm"
-            >
-              <span className="font-medium">
+            <li key={b.id} className="card text-sm">
+              <span className="mr-2 text-base font-semibold text-brand">
                 {timeFormat.format(new Date(b.start_at))}
               </span>{" "}
               {b.customer_name}: {b.services.name} กับ{b.staff.name}

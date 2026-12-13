@@ -8,7 +8,7 @@ export function BackLink() {
   if (usePathname() === "/") return null;
 
   return (
-    <Link href="/" className="rounded border border-zinc-300 px-3 py-1 text-sm">
+    <Link href="/" className="rounded-md border border-white/40 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:border-gold hover:text-gold">
       ← กลับหน้าแรก
     </Link>
   );

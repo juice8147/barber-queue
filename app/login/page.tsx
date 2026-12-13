@@ -4,12 +4,12 @@ import { login } from "./actions";
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto max-w-sm p-8">
-      <h1 className="text-2xl font-semibold">เข้าสู่ระบบ</h1>
+    <main className="page max-w-sm">
+      <h1 className="title">เข้าสู่ระบบ</h1>
       <AuthForm action={login} submitLabel="เข้าสู่ระบบ" />
-      <p className="mt-4 text-sm">
+      <p className="mt-5 text-center text-sm">
         ยังไม่มีบัญชี?{" "}
-        <Link href="/register" className="underline">
+        <Link href="/register" className="link">
           สมัครสมาชิก
         </Link>
       </p>

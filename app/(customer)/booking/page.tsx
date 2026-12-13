@@ -5,8 +5,8 @@ import { slotQuerySchema } from "@/lib/validations/booking";
 
 export default function BookingPage({ searchParams }: PageProps<"/booking">) {
   return (
-    <main className="mx-auto w-full max-w-sm p-8">
-      <h1 className="text-2xl font-semibold">จองคิว</h1>
+    <main className="page max-w-sm">
+      <h1 className="title">จองคิว</h1>
       <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
         <Booking searchParams={searchParams} />
       </Suspense>
@@ -27,7 +27,7 @@ async function Booking({
     supabase.from("services").select("id, name, price, duration_min").order("id"),
   ]);
   if (staff.error || services.error) {
-    return <p className="mt-4 text-red-600">โหลดข้อมูลร้านไม่สำเร็จ</p>;
+    return <p className="error mt-4">โหลดข้อมูลร้านไม่สำเร็จ</p>;
   }
 
   const slots = query.success
@@ -42,12 +42,12 @@ async function Booking({
   const today = new Date().toLocaleDateString("en-CA", {
     timeZone: "Asia/Bangkok",
   });
-  const field = "rounded border border-zinc-300 px-3 py-2";
+  const field = "field";
 
   return (
     <>
-      <form method="get" className="mt-6 flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
+      <form method="get" className="card mt-6 flex flex-col gap-4 p-5">
+        <label className="label">
           ช่าง
           <select
             name="staff"
@@ -62,7 +62,7 @@ async function Booking({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="label">
           บริการ
           <select
             name="service"
@@ -77,7 +77,7 @@ async function Booking({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="label">
           วันที่
           <input
             type="date"
@@ -88,13 +88,13 @@ async function Booking({
             className={field}
           />
         </label>
-        <button className="rounded border border-black px-4 py-2">
+        <button className="btn-secondary">
           ดูเวลาว่าง
         </button>
       </form>
 
       {slots?.error && (
-        <p className="mt-4 text-sm text-red-600">{slots.error.message}</p>
+        <p className="error mt-4">{slots.error.message}</p>
       )}
       {query.success && slots?.data && (
         <SlotForm
