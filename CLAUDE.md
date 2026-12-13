@@ -49,7 +49,9 @@ supabase/migrations/          SQL ทุกคำสั่งที่แก้�
 ## ฐานข้อมูล
 - `services` (id, name, price, duration_min)
 - `staff` (id, name)
-- `booking` (id, staff_id, service_id, customer_name, start_at, end_at, user_id) ชื่อไม่มี s
+- `booking` (id, staff_id, service_id, customer_name, start_at, end_at, user_id, status) ชื่อไม่มี s
+- `status` เป็น `booked` / `cancelled`
+- `shop_hours` (open_time, close_time) แถวเดียว ใช้ทุกวัน เวลาไทย
 - `no_overlap` กันช่างคนเดียวถูกจองเวลาทับกัน
 - RLS: ลูกค้าอ่านคิวตัวเอง, admin อ่านทุกคิว
 - GRANT: `authenticated` อ่าน `booking` ได้
@@ -65,8 +67,4 @@ supabase/migrations/          SQL ทุกคำสั่งที่แก้�
 
 ## ค้างอยู่ (ลบหัวข้อย่อยเมื่อทำเสร็จ)
 - `user_id` ยังเป็น null ได้ เพราะมีคิวเดิมที่ไม่มีเจ้าของ ต้องดูแถวก่อน ห้ามลบเอง
-- ยกเลิกคิวใช้คอลัมน์ `status` (`booked` / `cancelled`) ซึ่งยังไม่ได้เพิ่ม
-- หลังเพิ่ม `status` ต้องแก้ `no_overlap` ไม่ให้นับคิวที่ยกเลิก
-- `services` และ `staff` ยังไม่ได้ตรวจ GRANT และ policy
-- ยังไม่มีที่เก็บเวลาเปิดปิดร้าน
 - ยังไม่มีบัญชี admin

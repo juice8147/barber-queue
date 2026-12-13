@@ -1,0 +1,109 @@
+import { Suspense } from "react";
+import { SlotForm } from "@/components/booking/slot-form";
+import { createClient } from "@/lib/supabase/server";
+import { slotQuerySchema } from "@/lib/validations/booking";
+
+export default function BookingPage({ searchParams }: PageProps<"/booking">) {
+  return (
+    <main className="mx-auto w-full max-w-sm p-8">
+      <h1 className="text-2xl font-semibold">จองคิว</h1>
+      <Suspense fallback={<p className="mt-4">กำลังโหลด...</p>}>
+        <Booking searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+
+// ขั้นที่ 1 เลือกช่าง บริการ วันที่ (เก็บไว้ใน URL) ขั้นที่ 2 เลือกเวลาแล้วจอง
+async function Booking({
+  searchParams,
+}: Pick<PageProps<"/booking">, "searchParams">) {
+  const params = await searchParams;
+  const query = slotQuerySchema.safeParse(params);
+  const supabase = await createClient();
+
+  const [staff, services] = await Promise.all([
+    supabase.from("staff").select("id, name").order("id"),
+    supabase.from("services").select("id, name, price, duration_min").order("id"),
+  ]);
+  if (staff.error || services.error) {
+    return <p className="mt-4 text-red-600">โหลดข้อมูลร้านไม่สำเร็จ</p>;
+  }
+
+  const slots = query.success
+    ? await supabase.rpc("get_available_slots", {
+        p_staff_id: query.data.staff,
+        p_service_id: query.data.service,
+        p_date: query.data.date,
+      })
+    : null;
+
+  // วันนี้ตามเวลาไทย รูปแบบ YYYY-MM-DD
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Bangkok",
+  });
+  const field = "rounded border border-zinc-300 px-3 py-2";
+
+  return (
+    <>
+      <form method="get" className="mt-6 flex flex-col gap-4">
+        <label className="flex flex-col gap-1 text-sm">
+          ช่าง
+          <select
+            name="staff"
+            required
+            defaultValue={query.data?.staff}
+            className={field}
+          >
+            {staff.data.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          บริการ
+          <select
+            name="service"
+            required
+            defaultValue={query.data?.service}
+            className={field}
+          >
+            {services.data.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name} - {s.price} บาท ({s.duration_min} นาที)
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          วันที่
+          <input
+            type="date"
+            name="date"
+            required
+            min={today}
+            defaultValue={query.data?.date ?? today}
+            className={field}
+          />
+        </label>
+        <button className="rounded border border-black px-4 py-2">
+          ดูเวลาว่าง
+        </button>
+      </form>
+
+      {slots?.error && (
+        <p className="mt-4 text-sm text-red-600">{slots.error.message}</p>
+      )}
+      {query.success && slots?.data && (
+        <SlotForm
+          key={`${query.data.staff}-${query.data.service}-${query.data.date}`}
+          staffId={query.data.staff}
+          serviceId={query.data.service}
+          slots={slots.data.map((s: { slot_start: string }) => s.slot_start)}
+        />
+      )}
+    </>
+  );
+}
